@@ -1,0 +1,675 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Velvet Glass Wine Bar</title>
+ 
+  <!-- GOOGLE FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap%22 rel="stylesheet">
+ 
+  <style>
+ 
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+ 
+    body{
+      font-family:'Poppins', sans-serif;
+      background:#111;
+      color:#fff;
+      overflow-x:hidden;
+    }
+ 
+    img{
+      width:100%;
+      display:block;
+      border-radius:15px;
+    }
+ 
+    a{
+      text-decoration:none;
+    }
+ 
+    /* HEADER */
+ 
+    header{
+      width:100%;
+      position:fixed;
+      top:0;
+      left:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.8);
+      backdrop-filter:blur(10px);
+      padding:20px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+ 
+    .logo{
+      font-size:32px;
+      color:#d4a762;
+      font-family:'Playfair Display', serif;
+      font-weight:700;
+    }
+ 
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+ 
+    nav ul li a{
+      color:#fff;
+      font-size:16px;
+      transition:0.3s;
+    }
+ 
+    nav ul li a:hover{
+      color:#d4a762;
+    }
+ 
+    .header-btn{
+      background:#d4a762;
+      color:#111;
+      padding:12px 24px;
+      border-radius:40px;
+      font-weight:600;
+      transition:0.3s;
+    }
+ 
+    .header-btn:hover{
+      background:#fff;
+    }
+ 
+    /* HERO SECTION */
+ 
+    .hero{
+      height:100vh;
+      background:
+      linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?q=80&w=1600&auto=format&fit=crop');
+ 
+      background-size:cover;
+      background-position:center;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+    }
+ 
+    .hero-content h1{
+      font-size:80px;
+      font-family:'Playfair Display', serif;
+      margin-bottom:20px;
+    }
+ 
+    .hero-content p{
+      max-width:750px;
+      margin:auto;
+      color:#ddd;
+      font-size:18px;
+      line-height:1.9;
+      margin-bottom:30px;
+    }
+ 
+    .hero-btn{
+      padding:15px 35px;
+      background:#d4a762;
+      color:#111;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+    }
+ 
+    .hero-btn:hover{
+      background:#fff;
+    }
+ 
+    /* GENERAL SECTION */
+ 
+    .section{
+      padding:100px 10%;
+    }
+ 
+    .container{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:60px;
+      align-items:center;
+    }
+ .image img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 20px;
+  transition: 0.4s;
+}
+ 
+.image img:hover {
+  transform: scale(1.03);
+}
+    .content h2{
+      font-size:42px;
+      margin-bottom:20px;
+      color:#d4a762;
+      font-family:'Playfair Display', serif;
+    }
+ 
+    .content p{
+      color:#ddd;
+      line-height:1.9;
+      margin-bottom:20px;
+      font-size:16px;
+    }
+ 
+    .btn{
+      display:inline-block;
+      padding:14px 30px;
+      background:#d4a762;
+      color:#111;
+      border-radius:50px;
+      font-weight:600;
+      transition:0.3s;
+    }
+ 
+    .btn:hover{
+      background:#fff;
+      transform:translateY(-3px);
+    }
+ 
+    .reverse{
+      direction:rtl;
+    }
+ 
+    .reverse .content{
+      direction:ltr;
+    }
+ 
+    /* WINE MENU CARDS */
+ 
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:30px;
+      margin-top:50px;
+    }
+ 
+    .card{
+      background:#1b1b1b;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+ 
+    .card:hover{
+      transform:translateY(-10px);
+    }
+ 
+    .card-content{
+      padding:25px;
+    }
+ 
+    .card-content h3{
+      color:#d4a762;
+      margin-bottom:15px;
+      font-size:24px;
+    }
+ 
+    .card-content p{
+      color:#ccc;
+      line-height:1.7;
+    }
+ 
+    /* FOOTER */
+ 
+    footer{
+      background:#000;
+      padding:70px 10% 30px;
+    }
+ 
+    .footer-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:40px;
+      margin-bottom:40px;
+    }
+ 
+    .footer-box h3{
+      color:#d4a762;
+      margin-bottom:20px;
+      font-size:26px;
+      font-family:'Playfair Display', serif;
+    }
+ 
+    .footer-box p,
+    .footer-box a{
+      color:#bbb;
+      line-height:2;
+      font-size:15px;
+    }
+ 
+    .footer-box a:hover{
+      color:#d4a762;
+    }
+ 
+    .copyright{
+      text-align:center;
+      color:#777;
+      border-top:1px solid #222;
+      padding-top:20px;
+      font-size:14px;
+    }
+ 
+    /* RESPONSIVE */
+ 
+    @media(max-width:900px){
+ 
+      header{
+        flex-direction:column;
+        gap:20px;
+      }
+ 
+      nav ul{
+        gap:20px;
+        flex-wrap:wrap;
+        justify-content:center;
+      }
+ 
+      .hero-content h1{
+        font-size:50px;
+      }
+ 
+      .container{
+        grid-template-columns:1fr;
+      }
+ 
+      .reverse{
+        direction:ltr;
+      }
+ 
+      .section{
+        padding:70px 7%;
+      }
+    }
+ 
+  </style>
+</head>
+ 
+<body>
+ 
+  <!-- HEADER -->
+ 
+  <header>
+ 
+    <div class="logo">Wine Velvet Glass</div>
+ 
+    <nav>
+      <ul>
+        <li><a href="#">Home</a></li>
+     <li><a href="About.html">About</a></li>
+        <li><a href="index.html">Wine Menu</a></li>
+        <li><a href="#">Tasting Room</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+ 
+    <a href="#" class="header-btn">Reserve Table</a>
+ 
+  </header>
+ 
+ 
+  <!-- HERO SECTION -->
+ 
+  <section class="hero">
+ 
+    <div class="hero-content">
+ 
+      <h1>Luxury Wine & Tasting Room</h1>
+ 
+      <p>
+        Discover handcrafted wines, premium tasting experiences,
+        and unforgettable evenings in a modern and elegant wine bar atmosphere.
+      </p>
+ 
+      <a href="#" class="hero-btn">Explore More</a>
+ 
+    </div>
+ 
+  </section>
+ 
+ 
+  <!-- SECTION 1 -->
+ 
+  <section class="section">
+ 
+    <div class="container">
+ 
+      <div class="image">
+        <img src="https://images.unsplash.com/photo-1516594915697-87eb3b1c14ea?q=80&w=1200&auto=format&fit=crop" alt="">
+      </div>
+ 
+      <div class="content">
+ 
+        <h2>Premium Wine Collection</h2>
+ 
+        <p>
+          Our wine collection features premium selections from world-famous vineyards.
+          Every bottle is carefully chosen to provide a rich and luxurious tasting experience.
+        </p>
+ 
+        <p>
+          Enjoy red wines, sparkling wines, rosé, and exclusive vintage collections
+          crafted for wine lovers and special occasions.
+        </p>
+ 
+        <a href="#" class="btn">View Collection</a>
+ 
+      </div>
+ 
+    </div>
+ 
+  </section>
+ 
+ 
+  <!-- SECTION 2 -->
+ 
+  <section class="section reverse">
+ 
+    <div class="container">
+ 
+      <div class="image">
+        <img src="https://images.unsplash.com/photo-1525268323446-0505b6fe7778?q=80&w=1200&auto=format&fit=crop" alt="">
+      </div>
+ 
+      <div class="content">
+ 
+        <h2>Elegant Tasting Room</h2>
+ 
+        <p>
+          Our tasting room combines elegance and comfort with soft lighting,
+          luxury interiors, and relaxing music for a premium atmosphere.
+        </p>
+ 
+        <p>
+          Whether you're planning a romantic dinner or a social evening,
+          our wine bar delivers unforgettable moments.
+        </p>
+ 
+        <a href="#" class="btn">Book Experience</a>
+ 
+      </div>
+ 
+    </div>
+ 
+  </section>
+ 
+ 
+  <!-- SECTION 3 -->
+ 
+  <section class="section">
+ 
+    <div class="container">
+ 
+      <div class="image">
+        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?q=80&w=1200&auto=format&fit=crop" alt="">
+      </div>
+ 
+      <div class="content">
+ 
+        <h2>Wine Tasting Events</h2>
+ 
+        <p>
+          Join our exclusive tasting nights guided by expert sommeliers.
+          Discover unique flavors, food pairings, and premium wines from around the world.
+        </p>
+ 
+        <p>
+          Our tasting sessions create memorable experiences for beginners
+          and wine enthusiasts alike.
+        </p>
+ 
+        <a href="#" class="btn">Join Event</a>
+ 
+      </div>
+ 
+    </div>
+ 
+  </section>
+ 
+ 
+  <!-- SECTION 4 -->
+ 
+  <section class="section">
+ 
+    <h2 style="text-align:center; font-size:50px; color:#d4a762; font-family:'Playfair Display', serif;">
+      Signature Wine Specials
+    </h2>
+ 
+    <div class="cards">
+ 
+      <div class="card">
+ 
+        <img src="https://images.unsplash.com/photo-1569919659476-f0852f6834b7?q=80&w=1000&auto=format&fit=crop" alt="">
+ 
+        <div class="card-content">
+ 
+          <h3>Classic Red Wine</h3>
+ 
+          <p>
+            Rich flavor with smooth texture and premium aroma
+            perfect for elegant dinners.
+          </p>
+ 
+        </div>
+ 
+      </div>
+ 
+      <div class="card">
+ 
+        <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1000&auto=format&fit=crop" alt="">
+ 
+        <div class="card-content">
+ 
+          <h3>Sparkling Collection</h3>
+ 
+          <p>
+            Celebrate special moments with refreshing sparkling wines
+            and luxury champagne selections.
+          </p>
+ 
+        </div>
+ 
+      </div>
+ 
+      <div class="card">
+ 
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1000&auto=format&fit=crop" alt="">
+ 
+        <div class="card-content">
+ 
+          <h3>Food Pairing</h3>
+ 
+          <p>
+            Enjoy gourmet dishes perfectly paired with premium wines
+            for an unforgettable dining experience.
+          </p>
+ 
+        </div>
+ 
+      </div>
+ 
+    </div>
+ 
+  </section>
+ <section class="section reverse">
+ 
+  <div class="container">
+ 
+    <div class="image">
+      <img src="https://images.unsplash.com/photo-1471421298428-1513ab720a8e?q=80&w=1200&auto=format&fit=crop" alt="">
+    </div>
+ 
+    <div class="content">
+ 
+      <h2>Art of Wine Making</h2>
+ 
+      <p>
+        Every bottle begins in carefully selected vineyards where grapes are harvested at peak ripeness.
+        Our winemaking process blends tradition with modern techniques.
+      </p>
+ 
+      <p>
+        From fermentation to aging in oak barrels, each step is designed
+        to enhance aroma, depth, and rich flavor.
+      </p>
+ 
+      <a href="#" class="btn">Learn Process</a>
+ 
+    </div>
+ 
+  </div>
+ 
+</section>
+<section class="section">
+ 
+  <div class="container">
+ 
+    <div class="image">
+      <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=1200&auto=format&fit=crop" alt="">
+    </div>
+ 
+    <div class="content">
+ 
+      <h2>Luxury Vineyard Experience</h2>
+ 
+      <p>
+        Walk through scenic vineyards surrounded by rolling hills and golden sunlight.
+        Experience the beauty where world-class wines are born.
+      </p>
+ 
+      <p>
+        Enjoy guided vineyard tours, grape tasting sessions,
+        and exclusive behind-the-scenes wine crafting experiences.
+      </p>
+ 
+      <a href="#" class="btn">Book Vineyard Tour</a>
+ 
+    </div>
+ 
+  </div>
+ 
+</section>
+<section class="section reverse">
+ 
+  <div class="container">
+ 
+    <div class="image">
+      <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?q=80&w=1200&auto=format&fit=crop" alt="">
+    </div>
+ 
+    <div class="content">
+ 
+      <h2>Luxury Wine Bar Atmosphere</h2>
+ 
+      <p>
+        Step into a warm, elegant space designed for relaxation and luxury.
+        Soft lighting, premium interiors, and calm music create the perfect mood.
+      </p>
+ 
+      <p>
+        Whether it's a date night or celebration, our wine bar offers
+        an unforgettable ambiance for every occasion.
+      </p>
+ 
+      <a href="#" class="btn">Explore Atmosphere</a>
+ 
+    </div>
+ 
+  </div>
+ 
+</section>
+<section class="section">
+ 
+  <div class="container">
+ 
+    <div class="image">
+      <img src="https://images.unsplash.com/photo-1528823872057-9c018a7a7553?q=80&w=1200&auto=format&fit=crop" alt="">
+    </div>
+ 
+    <div class="content">
+ 
+      <h2>Perfect Wine & Food Pairing</h2>
+ 
+      <p>
+        Discover the art of pairing fine wines with gourmet dishes.
+        Every combination is designed to enhance flavor and experience.
+      </p>
+ 
+      <p>
+        From cheese platters to fine dining menus,
+        our experts guide you to the perfect taste harmony.
+      </p>
+ 
+      <a href="#" class="btn">Discover Pairings</a>
+ 
+    </div>
+ 
+  </div>
+ 
+</section>
+ 
+  <!-- FOOTER -->
+ 
+  <footer>
+ 
+    <div class="footer-container">
+ 
+      <div class="footer-box">
+ 
+        <h3>Velvet Glass</h3>
+ 
+        <p>
+          Experience luxury wine tasting, elegant ambiance,
+          and unforgettable nights at our premium wine bar.
+        </p>
+ 
+      </div>
+ 
+      <div class="footer-box">
+ 
+        <h3>Quick Links</h3>
+ 
+        <p><a href="#">Home</a></p>
+        <p><a href="#">About Us</a></p>
+        <p><a href="#">Wine Menu</a></p>
+        <p><a href="#">Reservations</a></p>
+ 
+      </div>
+ 
+      <div class="footer-box">
+ 
+        <h3>Contact</h3>
+ 
+        <p>Email: info@velvetglass.com</p>
+        <p>Phone: +91 98765 43210</p>
+        <p>Location: Luxury Wine Street, Hyderabad</p>
+ 
+      </div>
+ 
+    </div>
+ 
+    <div class="copyright">
+      © 2026 Velvet Glass Wine Bar | All Rights Reserved
+    </div>
+ 
+  </footer>
+ 
+</body>
+</html>
+ 
+ 
